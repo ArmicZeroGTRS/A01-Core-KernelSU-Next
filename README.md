@@ -103,3 +103,12 @@ tar -cf boot-ksun.tar boot.img
 2. Flash `boot-ksun.tar` via Odin (`AP` slot) or `boot-ksun.img` via TWRP/fastboot.
 3. Install **KernelSU Next Manager (`v3.4.x`)** matching `v3.4.0-legacy` (`33327`).
 4. Prebuilt `zImage-dtb`, `boot-ksun.img`, and `boot-ksun.tar` (for `A013GXXU5AWA2`) are attached in the GitHub Release.
+
+---
+
+## TWRP Flashable Zip (AnyKernel3)
+
+Branch \	wrp-anykernel3\ includes the AnyKernel3 template (\nykernel3/\) and the prebuilt TWRP flashable zip \A01Core-KernelSU-Next-v3.4.0-legacy-TWRP.zip\ (SHA-256: $hash\).
+
+- **Flash method**: Boot into TWRP -> **Install** -> select \A01Core-KernelSU-Next-v3.4.0-legacy-TWRP.zip\ -> Swipe to confirm Flash.
+- **How it works**: \nykernel.sh\ runs \split_boot\ and \lash_boot\ on \/dev/block/platform/bootdevice/by-name/boot\, replacing only the kernel with uncompressed \Image\ (compressed by \magiskboot\ into \ZIMAGE_KERNEL\) while preserving the device's existing ramdisk and DTB.
